@@ -8,7 +8,14 @@ export const fallbackProfile = {
   // email: 'studio@example.com',
   location: 'Japan',
   instagram: 'https://www.instagram.com/ryu.taono',
-  soundcloud: 'https://soundcloud.com/ryuta-ono-875380280'
+  soundcloud: 'https://soundcloud.com/ryuta-ono-875380280',
+  cv: [
+    {
+      category: 'Education',
+      title: '筑波大学大学院 情報学学位プログラム 修了',
+      location: 'Ibaraki, Japan',
+    },
+  ],
 };
 
 export const fallbackActivities = [
