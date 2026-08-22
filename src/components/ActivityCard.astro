@@ -1,0 +1,53 @@
+---
+import ListItem from './ListItem.astro';
+
+const typeLabels: Record<string, string> = {
+  solo: 'Solo Exhibition',
+  group: 'Group Exhibition',
+  performance: 'Performance',
+  residency: 'Residency',
+  talk: 'Talk',
+  other: 'Other'
+};
+
+const { activity } = Astro.props;
+const typeLabel = activity.type ? typeLabels[activity.type] || activity.type : '';
+---
+
+<ListItem>
+  {
+    activity.url ? (
+      <a href={activity.url} target="_blank" rel="noopener noreferrer" class="flex gap-4 items-start group">
+        <div class="flex-grow min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-semibold group-hover:underline decoration-2">{activity.title}</h3>
+            <span class="text-gray-500 text-xs flex-shrink-0">{activity.year}</span>
+          </div>
+          {(typeLabel || activity.venue) && (
+            <p class="text-gray-500 text-sm">
+              {[typeLabel, activity.venue].filter(Boolean).join(' · ')}
+            </p>
+          )}
+          {activity.location && <p class="text-gray-500 text-xs pt-1">{activity.location}</p>}
+          {activity.excerpt && <p class="text-gray-500 text-xs pt-2">{activity.excerpt}</p>}
+        </div>
+      </a>
+    ) : (
+      <div class="flex gap-4 items-start">
+        <div class="flex-grow min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-semibold">{activity.title}</h3>
+            <span class="text-gray-500 text-xs flex-shrink-0">{activity.year}</span>
+          </div>
+          {(typeLabel || activity.venue) && (
+            <p class="text-gray-500 text-sm">
+              {[typeLabel, activity.venue].filter(Boolean).join(' · ')}
+            </p>
+          )}
+          {activity.location && <p class="text-gray-500 text-xs pt-1">{activity.location}</p>}
+          {activity.excerpt && <p class="text-gray-500 text-xs pt-2">{activity.excerpt}</p>}
+        </div>
+      </div>
+    )
+  }
+</ListItem>

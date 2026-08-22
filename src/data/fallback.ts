@@ -11,6 +11,29 @@ export const fallbackProfile = {
   soundcloud: 'https://soundcloud.com/ryuta-ono-875380280'
 };
 
+export const fallbackActivities = [
+  {
+    _id: 'fallback-a1',
+    title: 'The Embassy of the Federal Republic of Germany 主催イベント 招待',
+    year: 2026,
+    type: 'solo',
+    venue: 'Embassy of the Federal Republic of Germany Tokyo',
+    location: 'Tokyo, Japan',
+    excerpt: '在日ドイツ大使館主催、ベルリンと東京を結ぶ文化交流プロジェクト「NACHTS TOKYO」',
+    featured: true
+  },
+  // {
+  //   _id: 'fallback-a2',
+  //   title: 'Signals in the Rain',
+  //   year: 2024,
+  //   type: 'group',
+  //   venue: 'City Arts Center',
+  //   location: 'Osaka, Japan',
+  //   excerpt: '雨上がりの都市音をテーマにしたグループ展。',
+  //   featured: true
+  // }
+];
+
 export const fallbackWorks = [
   // {
   //   _id: 'fallback-1',

@@ -2,9 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProfileHeader from '../components/ProfileHeader.astro';
 import Section from '../components/Section.astro';
+import ActivityCard from '../components/ActivityCard.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { getProfile, getWorks } from '../lib/sanity';
-const [profile, works] = await Promise.all([getProfile(), getWorks()]);
+import { getActivities, getProfile, getWorks } from '../lib/sanity';
+const [profile, works, activities] = await Promise.all([getProfile(), getWorks(), getActivities()]);
+const featuredActivities = activities.filter((activity: any) => activity.featured);
 ---
 <BaseLayout title={`${profile.name} | ${profile.role}`} description={profile.statement}>
   <ProfileHeader profile={profile} />
@@ -12,6 +14,13 @@ const [profile, works] = await Promise.all([getProfile(), getWorks()]);
   <Section header="Selected Works" id="works">
     <!-- <ol>{works.slice(0, 3).map((work: any) => <WorkCard work={work} />)}</ol>
     <a href="/works" class="text-sm text-gray-500 hover:underline pl-2 pt-2">View all works →</a> -->
+  </Section>
+  <Section header="Selected Activities" id="activities">
+    {featuredActivities.length ? (
+      <ol>{featuredActivities.slice(0, 5).map((activity: any) => <ActivityCard activity={activity} />)}</ol>
+    ) : (
+      <p class="text-gray-500 text-sm pl-2">活動情報は準備中です。</p>
+    )}
   </Section>
   <Section header="About" id="about">
     <p class="text-gray-500">{profile.shortBio}</p>

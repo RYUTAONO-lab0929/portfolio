@@ -1,6 +1,6 @@
 import { createClient } from '@sanity/client';
 import { createImageUrlBuilder } from '@sanity/image-url';
-import { fallbackProfile, fallbackWorks } from '../data/fallback';
+import { fallbackActivities, fallbackProfile, fallbackWorks } from '../data/fallback';
 
 const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID;
 const dataset = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
@@ -30,6 +30,10 @@ const profileQuery = `*[_type == "profile"][0] {
   instagram, soundcloud, cvFile { asset->{url} }
 }`;
 
+const activitiesQuery = `*[_type == "activity"] | order(year desc, _createdAt desc) {
+  _id, title, year, type, venue, location, excerpt, url, featured
+}`;
+
 export async function getWorks() {
   if (!client) return fallbackWorks;
   try {
@@ -37,6 +41,16 @@ export async function getWorks() {
     return works.length ? works : fallbackWorks;
   } catch {
     return fallbackWorks;
+  }
+}
+
+export async function getActivities() {
+  if (!client) return fallbackActivities;
+  try {
+    const activities = await client.fetch(activitiesQuery);
+    return activities.length ? activities : fallbackActivities;
+  } catch {
+    return fallbackActivities;
   }
 }
 
