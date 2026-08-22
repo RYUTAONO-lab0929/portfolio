@@ -16,7 +16,7 @@ export const fallbackActivities = [
     _id: 'fallback-a1',
     title: 'The Embassy of the Federal Republic of Germany 主催イベント 招待',
     year: 2026,
-    type: 'solo',
+    // type: 'solo',
     venue: 'Embassy of the Federal Republic of Germany Tokyo',
     location: 'Tokyo, Japan',
     excerpt: '在日ドイツ大使館主催、ベルリンと東京を結ぶ文化交流プロジェクト「NACHTS TOKYO」',
