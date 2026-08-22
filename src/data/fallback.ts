@@ -2,9 +2,11 @@ export const fallbackProfile = {
   name: 'Ryuta Ono',
   role: 'Artist / Media Creator',
   statement:
-    '音、空間、記憶のあいだに生まれる、まだ名前のない輪郭を探っています。フィールドレコーディングと光、彫刻的な配置を用いて、聴くことを身体的な経験へひらきます。',
+    // '音、空間、記憶のあいだに生まれる、まだ名前のない輪郭を探っています。フィールドレコーディングと光、彫刻的な配置を用いて、聴くことを身体的な経験へひらきます。'
+    ,
   shortBio:
-    '場所に残る微細な振動や、人の移動によって変化する音の層を採集し、インスタレーション、パフォーマンス、音源として発表しています。',
+    // 
+    ,
   // email: 'studio@example.com',
   location: 'Japan',
   instagram: 'https://www.instagram.com/ryu.taono',
