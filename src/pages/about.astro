@@ -10,6 +10,18 @@ const profile = await getProfile();
   <Section header="About" id="about"><div class="flex flex-col gap-3 text-gray-500"><p>{profile.shortBio}</p><p>{profile.statement}</p></div></Section>
   <Section header="Practice"><div class="flex gap-2 text-xs font-bold flex-wrap"><span class="bg-gray-800 p-1 pl-2 pr-2 rounded-md text-gray-200">Sound</span><span class="bg-gray-800 p-1 pl-2 pr-2 rounded-md text-gray-200">Installation</span><span class="bg-gray-800 p-1 pl-2 pr-2 rounded-md text-gray-200">Moving Image</span></div></Section>
   <Section header="Based"><p class="text-gray-500">{profile.location}</p></Section>
+  {profile.cv?.length > 0 && (
+    <Section header="CV">
+      <div class="flex flex-col gap-3 text-sm">
+        {profile.cv.map((item: any) => (
+          <div class="flex flex-col">
+            <span class="text-gray-400 text-xs">{[item.year, item.category].filter(Boolean).join(' · ')}</span>
+            <span class="text-gray-500">{item.title}{item.location && ` — ${item.location}`}</span>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )}
   {profile.cvFile?.asset?.url && <a href={profile.cvFile.asset.url} class="text-sm text-gray-500 hover:underline p-2">Download CV ↓</a>}
   <a href="/" class="text-sm text-gray-500 hover:underline p-2">← Home</a>
 </BaseLayout>
