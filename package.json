@@ -1,0 +1,35 @@
+{
+  "name": "artist-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "predeploy": "npm run build",
+    "deploy": "wrangler pages deploy dist --project-name portfolio --branch main",
+    "studio": "sanity dev --config studio/sanity.config.ts",
+    "studio:build": "sanity build studio/dist --config studio/sanity.config.ts"
+  },
+  "dependencies": {
+    "@astrojs/tailwind": "5.1.4",
+    "@iconify-json/mdi": "1.2.2",
+    "@sanity/client": "8.2.0",
+    "@sanity/image-url": "2.1.1",
+    "astro": "5.16.11",
+    "astro-icon": "1.1.5",
+    "astro-seo": "0.8.4",
+    "tailwindcss": "3.4.17"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@types/node": "26.2.0",
+    "sanity": "5.14.1",
+    "styled-components": "6.5.3",
+    "typescript": "5.9.3",
+    "wrangler": "4.125.0"
+  }
+}

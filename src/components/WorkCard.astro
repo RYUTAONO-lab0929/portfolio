@@ -1,0 +1,21 @@
+---
+import ListItem from './ListItem.astro';
+import { imageUrl } from '../lib/sanity';
+const { work } = Astro.props;
+const cover = imageUrl(work.coverImage || work.cover, 500);
+---
+<ListItem>
+  <a href={`/works/${work.slug}/`} class="flex gap-4 items-start group">
+    <div class="flex-grow min-w-0">
+      <div class="flex items-center justify-between gap-2"><h3 class="font-semibold group-hover:underline decoration-2">{work.title}</h3><span class="text-gray-500 text-xs flex-shrink-0">{work.year}</span></div>
+      <p class="text-gray-500 text-sm">{work.medium}</p>
+      <p class="text-gray-500 text-xs pt-2">{work.excerpt}</p>
+      <div class="flex gap-2 pt-2 text-xs font-bold flex-wrap">
+        {work.dimensions && <span class="bg-gray-800 p-1 pl-2 pr-2 rounded-md text-gray-200">{work.dimensions}</span>}
+        {work.audioUrl && <span class="bg-gray-100 p-1 pl-2 pr-2 rounded-md text-gray-700">Audio</span>}
+        {work.videoUrl && <span class="bg-gray-100 p-1 pl-2 pr-2 rounded-md text-gray-700">Video</span>}
+      </div>
+    </div>
+    {cover && <img src={cover} alt="" class="w-20 h-20 object-cover rounded-md flex-shrink-0 grayscale group-hover:grayscale-0 transition-all duration-300" />}
+  </a>
+</ListItem>

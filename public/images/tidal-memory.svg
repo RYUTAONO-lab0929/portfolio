@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172123"/><stop offset=".55" stop-color="#708187"/><stop offset="1" stop-color="#d8d2c5"/></linearGradient><filter id="n"><feTurbulence baseFrequency=".01" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="80"/></filter></defs>
+  <rect width="1200" height="1500" fill="url(#g)"/><ellipse cx="560" cy="780" rx="510" ry="130" fill="none" stroke="#eef0e9" stroke-opacity=".7" stroke-width="3" filter="url(#n)"/><ellipse cx="620" cy="790" rx="390" ry="85" fill="none" stroke="#eef0e9" stroke-opacity=".5" stroke-width="2"/><path d="M0 1030 Q300 900 600 1030 T1200 1030 V1500H0Z" fill="#101719" fill-opacity=".7"/>
+</svg>

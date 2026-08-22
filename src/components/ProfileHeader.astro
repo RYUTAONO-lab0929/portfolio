@@ -1,0 +1,22 @@
+---
+import { Icon } from 'astro-icon/components';
+import { imageUrl } from '../lib/sanity';
+import ProfileLink from './ProfileLink.astro';
+const { profile } = Astro.props;
+const portrait = imageUrl(profile.portrait, 500) || '/images/portrait.svg';
+---
+<section class="flex flex-row gap-1">
+  <div class="flex flex-col gap-3 flex-grow">
+    <div><h1 class="text-2xl font-bold">{profile.name}</h1><p class="text-sm text-gray-500">{profile.role}</p></div>
+    <span class="flex flex-row gap-1 flex-wrap">
+      {profile.email && <ProfileLink href={`mailto:${profile.email}`} title={profile.email} external={false}><Icon name="mdi:email" aria-label="email" /></ProfileLink>}
+      {profile.instagram && <ProfileLink href={profile.instagram} title="Instagram"><Icon name="mdi:instagram" aria-label="Instagram" /></ProfileLink>}
+      {profile.soundcloud && <ProfileLink href={profile.soundcloud} title="SoundCloud"><Icon name="mdi:soundcloud" aria-label="SoundCloud" /></ProfileLink>}
+      <ProfileLink href="/works" title="Works" external={false}><Icon name="mdi:image-multiple-outline" aria-label="Works" /></ProfileLink>
+      <ProfileLink href="/about" title="About" external={false}><Icon name="mdi:account-outline" aria-label="About" /></ProfileLink>
+      <ProfileLink href="/contact" title="Contact" external={false}><Icon name="mdi:message-outline" aria-label="Contact" /></ProfileLink>
+    </span>
+    {profile.location && <p class="flex items-center gap-1 text-gray-500 text-sm"><Icon name="mdi:map-marker-outline" aria-label="location" />{profile.location}</p>}
+  </div>
+  <img src={portrait} alt={profile.name} class="sm:w-28 sm:h-28 w-20 h-20 object-cover aspect-square rounded-md flex-shrink-0 grayscale" />
+</section>

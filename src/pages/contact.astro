@@ -1,0 +1,14 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileHeader from '../components/ProfileHeader.astro';
+import ProfileLink from '../components/ProfileLink.astro';
+import Section from '../components/Section.astro';
+import { getProfile } from '../lib/sanity';
+const profile = await getProfile();
+---
+<BaseLayout title={`Contact | ${profile.name}`} description="展示、制作、コラボレーションのお問い合わせ">
+  <ProfileHeader profile={profile} />
+  <Section header="Contact" id="contact"><p class="text-gray-500">展示、コミッション、コラボレーション、その他のご相談はメールにてご連絡ください。</p><div class="flex gap-1 pt-4"><ProfileLink href={`mailto:${profile.email}`} title={profile.email} external={false}><Icon name="mdi:email" aria-label="email" /></ProfileLink>{profile.instagram && <ProfileLink href={profile.instagram} title="Instagram"><Icon name="mdi:instagram" aria-label="Instagram" /></ProfileLink>}{profile.soundcloud && <ProfileLink href={profile.soundcloud} title="SoundCloud"><Icon name="mdi:soundcloud" aria-label="SoundCloud" /></ProfileLink>}</div></Section>
+  <a href="/" class="text-sm text-gray-500 hover:underline p-2">← Home</a>
+</BaseLayout>

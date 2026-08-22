@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileHeader from '../components/ProfileHeader.astro';
+import Section from '../components/Section.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { getProfile, getWorks } from '../lib/sanity';
+const [profile, works] = await Promise.all([getProfile(), getWorks()]);
+---
+<BaseLayout title={`${profile.name} | ${profile.role}`} description={profile.statement}>
+  <ProfileHeader profile={profile} />
+  <Section header="Statement" id="statement"><p class="text-gray-500">{profile.statement}</p></Section>
+  <Section header="Selected Works" id="works"><ol>{works.slice(0, 3).map((work: any) => <WorkCard work={work} />)}</ol><a href="/works" class="text-sm text-gray-500 hover:underline pl-2 pt-2">View all works →</a></Section>
+  <Section header="About" id="about"><p class="text-gray-500">{profile.shortBio}</p><a href="/about" class="text-sm text-gray-500 hover:underline pt-2">Full profile →</a></Section>
+  <Section header="Contact" id="contact"><p class="text-gray-500">展示、制作、コラボレーションについては <a href={`mailto:${profile.email}`} class="underline">{profile.email}</a> までご連絡ください。</p></Section>
+</BaseLayout>
