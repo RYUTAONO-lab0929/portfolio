@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProfileHeader from '../../components/ProfileHeader.astro';
 import Section from '../../components/Section.astro';
 import { getProfile, getWorks, imageUrl, portableTextToParagraphs } from '../../lib/sanity';
-interface Work { _id: string; title: string; slug: string; year: number; medium?: string; dimensions?: string; excerpt?: string; description?: unknown[]; coverImage?: unknown; cover?: string; gallery?: unknown[]; videoUrl?: string; audioUrl?: string; }
+interface Work { _id: string; title: string; slug: string; year?: number; medium?: string; dimensions?: string; excerpt?: string; description?: unknown[]; coverImage?: unknown; cover?: string; gallery?: unknown[]; videoUrl?: string; audioUrl?: string; }
 export async function getStaticPaths() { const works = await getWorks(); return works.map((work: any) => ({ params: { slug: work.slug }, props: { work } })); }
 const { work } = Astro.props as { work: Work };
 const profile = await getProfile();

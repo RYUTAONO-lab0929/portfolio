@@ -42,6 +42,15 @@ export const fallbackActivities = [
 ];
 
 export const fallbackWorks = [
+  {
+    _id: 'ryuta-ono-music-ggb96w1xk2c',
+    title: 'Music for Moving Image',
+    slug: 'music-for-moving-image-ggb96w1xk2c',
+    medium: 'Music Production / 映像音楽',
+    excerpt: 'Music by Ryuta Ono — 映像作品の音楽制作を担当。',
+    videoUrl: 'https://www.youtube.com/watch?v=GgB96w1xk2c&t=171s',
+    featured: true
+  },
   // {
   //   _id: 'fallback-1',
   //   title: 'Tidal Memory',

@@ -23,8 +23,8 @@ const displayActivities = (featuredActivities.length ? featuredActivities : acti
     </div>
   </Section>
   <Section header="Selected Works" id="works">
-    <!-- <ol>{works.slice(0, 3).map((work: any) => <WorkCard work={work} />)}</ol>
-    <a href="/works" class="text-sm text-gray-500 hover:underline pl-2 pt-2">View all works →</a> -->
+    <ol>{works.slice(0, 3).map((work: any) => <WorkCard work={work} />)}</ol>
+    <a href="/works" class="text-sm text-gray-500 hover:underline pl-2 pt-2">View all works →</a>
   </Section>
   <Section header="Selected Activities" id="activities">
     {displayActivities.length ? (

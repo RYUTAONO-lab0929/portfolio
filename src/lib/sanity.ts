@@ -38,7 +38,10 @@ export async function getWorks() {
   if (!client) return fallbackWorks;
   try {
     const works = await client.fetch(worksQuery);
-    return works.length ? works : fallbackWorks;
+    return [
+      ...fallbackWorks.filter((local) => !works.some((remote: { slug?: string }) => remote.slug === local.slug)),
+      ...works,
+    ];
   } catch {
     return fallbackWorks;
   }
