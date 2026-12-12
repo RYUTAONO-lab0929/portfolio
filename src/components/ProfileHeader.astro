@@ -11,9 +11,9 @@ const portrait = '/branding/ryuta-ono-profile.webp';
       {profile.email && <ProfileLink href={`mailto:${profile.email}`} title={profile.email} external={false}><Icon name="mdi:email" aria-label="email" /></ProfileLink>}
       {profile.instagram && <ProfileLink href={profile.instagram} title="Instagram"><Icon name="mdi:instagram" aria-label="Instagram" /></ProfileLink>}
       {profile.soundcloud && <ProfileLink href={profile.soundcloud} title="SoundCloud"><Icon name="mdi:soundcloud" aria-label="SoundCloud" /></ProfileLink>}
-      <ProfileLink href="/works" title="Works" external={false}><Icon name="mdi:image-multiple-outline" aria-label="Works" /></ProfileLink>
-      <ProfileLink href="/about" title="About" external={false}><Icon name="mdi:account-outline" aria-label="About" /></ProfileLink>
-      <ProfileLink href="/contact" title="Contact" external={false}><Icon name="mdi:message-outline" aria-label="Contact" /></ProfileLink>
+      <ProfileLink href="/works/" title="Works" external={false}><Icon name="mdi:image-multiple-outline" aria-label="Works" /></ProfileLink>
+      <ProfileLink href="/about/" title="About" external={false}><Icon name="mdi:account-outline" aria-label="About" /></ProfileLink>
+      <ProfileLink href="/contact/" title="Contact" external={false}><Icon name="mdi:message-outline" aria-label="Contact" /></ProfileLink>
     </span>
     {profile.location && <p class="flex items-center gap-1 text-gray-500 text-sm"><Icon name="mdi:map-marker-outline" aria-label="location" />{profile.location}</p>}
   </div>

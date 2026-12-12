@@ -2,8 +2,10 @@
 import { SEO } from 'astro-seo';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 
-interface Props { title?: string; description?: string; }
-const { title = 'Ryuta Ono', description = '音、空間、記憶を扱うアーティストのポートフォリオ' } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; }
+const { title = 'Ryuta Ono', description = '音、空間、記憶を扱うアーティストのポートフォリオ', noindex = false } = Astro.props;
+// One absolute, self-referencing canonical per page, built from the production origin in astro.config.mjs.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -14,7 +16,15 @@ const { title = 'Ryuta Ono', description = '音、空間、記憶を扱うアー
     <link rel="icon" type="image/svg+xml" href="/branding/favicon.svg" />
     <link rel="preload" href="/fonts/bricolage.ttf" as="font" type="font/ttf" crossorigin="anonymous" />
     <meta name="generator" content={Astro.generator} />
-    <SEO title={title} description={description} openGraph={{ basic: { title, type: 'website', image: '' } }} />
+    {noindex ? (
+      <>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="robots" content="noindex" />
+      </>
+    ) : (
+      <SEO title={title} description={description} canonical={canonical} openGraph={{ basic: { title, type: 'website', image: '', url: canonical } }} />
+    )}
     <GoogleAnalytics />
   </head>
   <body class="flex justify-center p-2">

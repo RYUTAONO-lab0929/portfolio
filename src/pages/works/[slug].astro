@@ -19,5 +19,5 @@ const gallery = [work.coverImage || work.cover, ...(work.gallery || [])].filter(
     <div class="flex gap-2 pt-4 text-xs font-bold flex-wrap">{work.dimensions && <span class="bg-gray-800 p-1 pl-2 pr-2 rounded-md text-gray-200">{work.dimensions}</span>}{work.audioUrl && <a href={work.audioUrl} target="_blank" rel="noreferrer" class="bg-gray-100 p-1 pl-2 pr-2 rounded-md text-gray-700 hover:bg-gray-200">Listen ↗</a>}{work.videoUrl && <a href={work.videoUrl} target="_blank" rel="noreferrer" class="bg-gray-100 p-1 pl-2 pr-2 rounded-md text-gray-700 hover:bg-gray-200">Watch ↗</a>}</div>
   </Section>
   {gallery.slice(1).map((image: unknown, index: number) => <img src={imageUrl(image, 1600)} alt={`${work.title}の記録 ${index + 2}`} class="w-full rounded-lg grayscale" loading="lazy" />)}
-  <a href="/works" class="text-sm text-gray-500 hover:underline p-2">← Works</a>
+  <a href="/works/" class="text-sm text-gray-500 hover:underline p-2">← Works</a>
 </BaseLayout>

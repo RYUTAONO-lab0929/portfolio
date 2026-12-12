@@ -26,7 +26,7 @@ const displayActivities = (featuredActivities.length ? featuredActivities : acti
   <Section header="Selected Works" id="works">
     <ol>{works.slice(0, 3).map((work: any) => <WorkCard work={work} />)}</ol>
     <SelectedMusic />
-    <a href="/works" class="text-sm text-gray-500 hover:underline pl-2 pt-2">View all works →</a>
+    <a href="/works/" class="text-sm text-gray-500 hover:underline pl-2 pt-2">View all works →</a>
   </Section>
   <Section header="Selected Activities" id="activities">
     {displayActivities.length ? (
@@ -42,7 +42,7 @@ const displayActivities = (featuredActivities.length ? featuredActivities : acti
       <p class="text-gray-500">{profile.founderBio.practice}</p>
     </div>
     {profile.shortBio && <p class="text-gray-500">{profile.shortBio}</p>}
-    <a href="/about" class="text-sm text-gray-500 hover:underline pt-2">Full profile →</a>
+    <a href="/about/" class="text-sm text-gray-500 hover:underline pt-2">Full profile →</a>
   </Section>
   <section id="contact">
     <h2 class="text-xl font-semibold"><a href={profile.email ? `mailto:${profile.email}` : "/contact/"} class="hover:underline decoration-2">Contact</a></h2>
