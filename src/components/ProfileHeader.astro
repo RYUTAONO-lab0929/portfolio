@@ -1,12 +1,15 @@
 ---
 import { Icon } from 'astro-icon/components';
 import ProfileLink from './ProfileLink.astro';
-const { profile } = Astro.props;
+// On the home page the name is the H1; on other pages it links home and the page's own section heading is the H1.
+const { profile, pageHeading = false } = Astro.props;
 const portrait = '/branding/ryuta-ono-profile.webp';
 ---
 <section class="flex flex-row items-start gap-3 sm:gap-6">
   <div class="flex flex-col gap-3 flex-grow min-w-0">
-    <div><h1 class="text-2xl font-semibold">{profile.name}</h1><p class="text-sm text-gray-500">{profile.role}</p></div>
+    <div>{pageHeading
+      ? <h1 class="text-2xl font-semibold">{profile.name}{profile.nameJa && <span class="text-base font-normal text-gray-500"> / {profile.nameJa}</span>}</h1>
+      : <p class="text-2xl font-semibold"><a href="/" class="hover:underline decoration-2">{profile.name}</a>{profile.nameJa && <span class="text-base font-normal text-gray-500"> / {profile.nameJa}</span>}</p>}<p class="text-sm text-gray-500">{profile.role}</p></div>
     <span class="flex flex-row gap-1 flex-wrap">
       {profile.email && <ProfileLink href={`mailto:${profile.email}`} title={profile.email} external={false}><Icon name="mdi:email" aria-label="email" /></ProfileLink>}
       {profile.instagram && <ProfileLink href={profile.instagram} title="Instagram"><Icon name="mdi:instagram" aria-label="Instagram" /></ProfileLink>}

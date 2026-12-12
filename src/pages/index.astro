@@ -10,8 +10,11 @@ const [profile, works, activities] = await Promise.all([getProfile(), getWorks()
 const featuredActivities = activities.filter((activity: any) => activity.featured);
 const displayActivities = (featuredActivities.length ? featuredActivities : activities).slice(0, 5);
 ---
-<BaseLayout title="Ryuta Ono" description={profile.statement}>
-  <ProfileHeader profile={profile} />
+<BaseLayout
+  title="Ryuta Ono / 小野竜太 | Sound Art & Ambient Music"
+  description="Ryuta Ono（小野竜太）は日本を拠点に、サウンドアートとアンビエント音楽、映像音楽を制作するアーティスト。間（Awai）主宰。オリジナル楽曲、作品、活動を紹介します。"
+>
+  <ProfileHeader profile={profile} pageHeading />
   <!-- <Section header="Statement" id="statement"><p class="text-gray-500">{profile.statement}</p></Section> -->
   <Section header="CV">
     <div class="flex flex-col gap-3 text-sm">

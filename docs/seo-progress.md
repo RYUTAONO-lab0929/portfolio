@@ -5,7 +5,7 @@
 
 ## タスク一覧
 - [x] 1. クロール／インデックス（2026-12-12）
-- [ ] 2. ページごとの検索意図（title・description・H1）
+- [x] 2. ページごとの検索意図（title・description・H1）（2026-12-12）
 - [ ] 3. alt・OG画像・ProfilePage/Person 構造化データ
 - [ ] 4. 最終ビルド検証・PR・Search Console 手順書
 
@@ -31,3 +31,20 @@
 - Cloudflare の本番設定（独自ドメイン・環境変数）は wrangler トークンに Pages 読み取り権限が無く未確認。独自ドメインを付けるなら Cloudflare の環境変数 `PUBLIC_SITE_URL` に https の本番URLを設定すれば canonical・sitemap が追従する。
 - ビルドはローカルで Sanity 未接続（fallback データ）。本番ビルド時に Sanity 側にダミー作品があればサイトマップに載るため、Sanity の Works を確認すること（現行本番の作品一覧は1件のみ）。
 - プレビューURL（`<hash>.portfolio-f0v.pages.dev`）は Cloudflare が `X-Robots-Tag: noindex` を付与する前提。
+
+## 2. ページごとの検索意図 — 完了
+| ページ | title | H1 | 狙い |
+|---|---|---|---|
+| / | Ryuta Ono / 小野竜太 \| Sound Art & Ambient Music | Ryuta Ono / 小野竜太 | 名前・間（Awai）・分野 |
+| /about/ | About Ryuta Ono / 小野竜太 — Founder of 間 (Awai) | About | 名前・間（Awai）・経歴 |
+| /works/ | Works — Sound Art & Ambient Music \| Ryuta Ono / 小野竜太 | Works | 分野＋実作品（Water Flow / Kodama / Consciousness） |
+| /works/[slug]/ | 作品名 (年) — 媒体 \| Ryuta Ono / 小野竜太 | 作品名 | 作品＋名前 |
+| /contact/ | Contact \| Ryuta Ono / 小野竜太 | Contact | 問い合わせ |
+| 404 | Page not found \| Ryuta Ono | 404 — Page not found | noindex |
+
+- H1 は各ページ1つ。`Section` に `level="h1"`、`ProfileHeader` に `pageHeading`（トップのみ名前がH1、他ページは名前がホームへのリンク付き `<p>`）。見た目のクラスは同じ。
+- 名前の横に「/ 小野竜太」を小さく表示（`fallbackProfile.nameJa`、Sanity 取得時も保持）。唯一の見た目の変化。
+- description は確認済み事実のみ（間（Awai）主宰、筑波大学大学院 情報学学位プログラム修了、グラーツ大学交換留学、SoundCloud の3曲、映像音楽）。新しい実績は書いていない。
+- 日英の別ページは作っていないので hreflang は付けていない。
+- 検証: build 0 errors、dist で title/description/H1 を確認、プレビューでトップと About の見た目を確認。
+- 本人確認ポイント: 「アンビエント音楽」を活動の説明として使ってよいか（依頼文の割り当てに従った）。
