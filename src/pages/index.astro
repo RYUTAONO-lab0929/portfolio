@@ -4,6 +4,7 @@ import ProfileHeader from '../components/ProfileHeader.astro';
 import Section from '../components/Section.astro';
 import ActivityCard from '../components/ActivityCard.astro';
 import WorkCard from '../components/WorkCard.astro';
+import SelectedMusic from '../components/SelectedMusic.astro';
 import { getActivities, getProfile, getWorks } from '../lib/sanity';
 const [profile, works, activities] = await Promise.all([getProfile(), getWorks(), getActivities()]);
 const featuredActivities = activities.filter((activity: any) => activity.featured);
@@ -24,6 +25,7 @@ const displayActivities = (featuredActivities.length ? featuredActivities : acti
   </Section>
   <Section header="Selected Works" id="works">
     <ol>{works.slice(0, 3).map((work: any) => <WorkCard work={work} />)}</ol>
+    <SelectedMusic />
     <a href="/works" class="text-sm text-gray-500 hover:underline pl-2 pt-2">View all works →</a>
   </Section>
   <Section header="Selected Activities" id="activities">

@@ -3,11 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProfileHeader from '../../components/ProfileHeader.astro';
 import Section from '../../components/Section.astro';
 import WorkCard from '../../components/WorkCard.astro';
+import SelectedMusic from '../../components/SelectedMusic.astro';
 import { getProfile, getWorks } from '../../lib/sanity';
 const [profile, works] = await Promise.all([getProfile(), getWorks()]);
 ---
 <BaseLayout title={`Works | ${profile.name}`} description="作品一覧">
   <ProfileHeader profile={profile} />
-  <Section header="Works" id="works"><ol>{works.map((work: any) => <WorkCard work={work} />)}</ol></Section>
+  <Section header="Works" id="works"><ol>{works.map((work: any) => <WorkCard work={work} />)}</ol><SelectedMusic /></Section>
   <a href="/" class="text-sm text-gray-500 hover:underline p-2">← Home</a>
 </BaseLayout>
