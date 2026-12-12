@@ -61,7 +61,7 @@ export async function getProfile() {
   if (!client) return fallbackProfile;
   try {
     const profile = await client.fetch(profileQuery);
-    return profile ? { ...profile, role: fallbackProfile.role, email: fallbackProfile.email } : fallbackProfile;
+    return profile ? { ...profile, role: fallbackProfile.role, founderBio: fallbackProfile.founderBio, email: fallbackProfile.email } : fallbackProfile;
   } catch {
     return fallbackProfile;
   }
