@@ -10,7 +10,7 @@ const featuredActivities = activities.filter((activity: any) => activity.feature
 const displayActivities = (featuredActivities.length ? featuredActivities : activities).slice(0, 5);
 ---
 <BaseLayout title="Ryuta Ono" description={profile.statement}>
-  <ProfileHeader profile={profile} />
+  <ProfileHeader profile={profile} useWordmark={false} />
   <!-- <Section header="Statement" id="statement"><p class="text-gray-500">{profile.statement}</p></Section> -->
   <Section header="CV">
     <div class="flex flex-col gap-3 text-sm">
