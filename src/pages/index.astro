@@ -9,12 +9,12 @@ const [profile, works, activities] = await Promise.all([getProfile(), getWorks()
 const featuredActivities = activities.filter((activity: any) => activity.featured);
 const displayActivities = (featuredActivities.length ? featuredActivities : activities).slice(0, 5);
 ---
-<BaseLayout title={`${profile.name} | ${profile.role}`} description={profile.statement}>
+<BaseLayout title="Ryuta Ono" description={profile.statement}>
   <ProfileHeader profile={profile} />
   <!-- <Section header="Statement" id="statement"><p class="text-gray-500">{profile.statement}</p></Section> -->
   <Section header="CV">
     <div class="flex flex-col gap-3 text-sm">
-      {profile.cv.map((item: any) => (
+      {(profile.cv ?? []).map((item: any) => (
         <div class="flex flex-col">
           <span class="text-gray-400 text-xs">{[item.year, item.category].filter(Boolean).join(' · ')}</span>
           <span class="text-gray-500">{item.title}{item.location && ` — ${item.location}`}</span>
@@ -37,5 +37,5 @@ const displayActivities = (featuredActivities.length ? featuredActivities : acti
     <p class="text-gray-500">{profile.shortBio}</p>
     <a href="/about" class="text-sm text-gray-500 hover:underline pt-2">Full profile →</a>
   </Section>
-  <Section header="Contact" id="contact"><p class="text-gray-500">展示、制作、コラボレーションについては <a href={`mailto:${profile.email}`} class="underline">{profile.email}</a> までご連絡ください。</p></Section>
+  <Section header="Contact" id="contact"><p class="text-gray-500">展示、制作、コラボレーションについては {profile.email ? <a href={`mailto:${profile.email}`} class="underline">{profile.email}</a> : <a href="/contact" class="underline">Contact</a>} までご連絡ください。</p></Section>
 </BaseLayout>

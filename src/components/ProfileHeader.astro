@@ -1,13 +1,12 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { imageUrl } from '../lib/sanity';
 import ProfileLink from './ProfileLink.astro';
 const { profile } = Astro.props;
-const portrait = imageUrl(profile.portrait, 500) || '/images/portrait.svg';
+const portrait = '/branding/ryuta-ono-profile.webp';
 ---
-<section class="flex flex-row gap-1">
-  <div class="flex flex-col gap-3 flex-grow">
-    <div><h1 class="text-2xl font-bold">{profile.name}</h1><p class="text-sm text-gray-500">{profile.role}</p></div>
+<section class="flex flex-row items-start gap-3 sm:gap-6">
+  <div class="flex flex-col gap-3 flex-grow min-w-0">
+    <div><h1 class="mb-2"><img src="/branding/ryuta-ono.svg" alt="Ryuta Ono" width="240" height="43" class="block h-auto w-full max-w-[240px]" /></h1><p class="text-sm text-gray-500">{profile.role}</p></div>
     <span class="flex flex-row gap-1 flex-wrap">
       {profile.email && <ProfileLink href={`mailto:${profile.email}`} title={profile.email} external={false}><Icon name="mdi:email" aria-label="email" /></ProfileLink>}
       {profile.instagram && <ProfileLink href={profile.instagram} title="Instagram"><Icon name="mdi:instagram" aria-label="Instagram" /></ProfileLink>}
@@ -18,5 +17,5 @@ const portrait = imageUrl(profile.portrait, 500) || '/images/portrait.svg';
     </span>
     {profile.location && <p class="flex items-center gap-1 text-gray-500 text-sm"><Icon name="mdi:map-marker-outline" aria-label="location" />{profile.location}</p>}
   </div>
-  <img src={portrait} alt={profile.name} class="sm:w-28 sm:h-28 w-20 h-20 object-cover aspect-square rounded-md flex-shrink-0 grayscale" />
+  <img src={portrait} alt={profile.name} width="255" height="340" class="w-24 sm:w-32 h-auto object-contain rounded-sm flex-shrink-0" />
 </section>
