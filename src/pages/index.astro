@@ -44,5 +44,7 @@ const displayActivities = (featuredActivities.length ? featuredActivities : acti
     {profile.shortBio && <p class="text-gray-500">{profile.shortBio}</p>}
     <a href="/about" class="text-sm text-gray-500 hover:underline pt-2">Full profile →</a>
   </Section>
-  <Section header="Contact" id="contact"><p class="text-gray-500">展示、制作、コラボレーションについては {profile.email ? <a href={`mailto:${profile.email}`} class="underline">{profile.email}</a> : <a href="/contact" class="underline">Contact</a>} までご連絡ください。</p></Section>
+  <section id="contact">
+    <h2 class="text-xl font-semibold"><a href={profile.email ? `mailto:${profile.email}` : "/contact/"} class="hover:underline decoration-2">Contact</a></h2>
+  </section>
 </BaseLayout>
