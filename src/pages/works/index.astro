@@ -7,8 +7,11 @@ import SelectedMusic from '../../components/SelectedMusic.astro';
 import { getProfile, getWorks } from '../../lib/sanity';
 const [profile, works] = await Promise.all([getProfile(), getWorks()]);
 ---
-<BaseLayout title={`Works | ${profile.name}`} description="作品一覧">
+<BaseLayout
+  title="Works — Sound Art & Ambient Music | Ryuta Ono / 小野竜太"
+  description="Ryuta Ono（小野竜太）の作品一覧。映像作品のための音楽制作と、SoundCloudで聴けるオリジナル楽曲「Water Flow」「Kodama」「Consciousness」を掲載。"
+>
   <ProfileHeader profile={profile} />
-  <Section header="Works" id="works"><ol>{works.map((work: any) => <WorkCard work={work} />)}</ol><SelectedMusic /></Section>
+  <Section header="Works" id="works" level="h1"><ol>{works.map((work: any) => <WorkCard work={work} />)}</ol><SelectedMusic /></Section>
   <a href="/" class="text-sm text-gray-500 hover:underline p-2">← Home</a>
 </BaseLayout>

@@ -2,8 +2,19 @@
 import { SEO } from 'astro-seo';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 
-interface Props { title?: string; description?: string; }
-const { title = 'Ryuta Ono', description = '音、空間、記憶を扱うアーティストのポートフォリオ' } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; image?: string; imageAlt?: string; jsonLd?: Record<string, unknown>; }
+const {
+  title = 'Ryuta Ono',
+  description = '音、空間、記憶を扱うアーティストのポートフォリオ',
+  noindex = false,
+  image = '/branding/ryuta-ono-profile.webp',
+  imageAlt = 'Ryuta Ono（小野竜太）のポートレート',
+  jsonLd,
+} = Astro.props;
+// One absolute, self-referencing canonical per page, built from the production origin in astro.config.mjs.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// OG image: an existing file on this site (or a real image of the work), always as an absolute URL.
+const ogImage = new URL(image, Astro.site).href;
 ---
 
 <!doctype html>
@@ -14,7 +25,22 @@ const { title = 'Ryuta Ono', description = '音、空間、記憶を扱うアー
     <link rel="icon" type="image/svg+xml" href="/branding/favicon.svg" />
     <link rel="preload" href="/fonts/bricolage.ttf" as="font" type="font/ttf" crossorigin="anonymous" />
     <meta name="generator" content={Astro.generator} />
-    <SEO title={title} description={description} openGraph={{ basic: { title, type: 'website', image: '' } }} />
+    {noindex ? (
+      <>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="robots" content="noindex" />
+      </>
+    ) : (
+      <SEO
+        title={title}
+        description={description}
+        canonical={canonical}
+        openGraph={{ basic: { title, type: 'website', image: ogImage, url: canonical }, optional: { description, siteName: 'Ryuta Ono / 小野竜太', locale: 'ja_JP' }, image: { alt: imageAlt } }}
+        twitter={{ card: 'summary', title, description, image: ogImage, imageAlt }}
+      />
+    )}
+    {!noindex && jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <GoogleAnalytics />
   </head>
   <body class="flex justify-center p-2">

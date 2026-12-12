@@ -9,15 +9,23 @@ const { work } = Astro.props as { work: Work };
 const profile = await getProfile();
 const description = Array.isArray(work.description) && typeof work.description[0] === 'string' ? work.description.map(String) : portableTextToParagraphs(work.description);
 const gallery = [work.coverImage || work.cover, ...(work.gallery || [])].filter(Boolean);
+// OG image: the work's own cover, otherwise the real YouTube thumbnail of its video, otherwise the site default.
+const youtubeId = work.videoUrl?.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/)?.[1];
+const ogImage = gallery[0] ? imageUrl(gallery[0], 1200) : youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : undefined;
 ---
-<BaseLayout title={`${work.title} | ${profile.name}`} description={work.excerpt}>
+<BaseLayout
+  image={ogImage}
+  imageAlt={`${work.title} — ${profile.name}`}
+  title={`${work.title}${work.year ? ` (${work.year})` : ''} — ${work.medium ? `${work.medium} | ` : ''}${profile.name} / ${profile.nameJa}`}
+  description={work.excerpt || `${work.title} — ${profile.name}（${profile.nameJa}）の作品。`}
+>
   <ProfileHeader profile={profile} />
-  <Section header={work.title} id="work">
+  <Section header={work.title} id="work" level="h1">
     <div class="flex items-center justify-between gap-2"><p class="text-gray-500 text-sm">{work.medium}</p><p class="text-gray-500 text-xs">{work.year}</p></div>
-    {gallery[0] && <img src={imageUrl(gallery[0], 1600)} alt={`${work.title}の展示風景`} class="w-full max-h-[32rem] object-cover rounded-lg mt-4 grayscale" />}
+    {gallery[0] && <img src={imageUrl(gallery[0], 1600)} alt={`${work.title} — ${profile.name}`} class="w-full max-h-[32rem] object-cover rounded-lg mt-4 grayscale" />}
     <div class="flex flex-col gap-3 text-gray-500 text-sm pt-4"><p>{work.excerpt}</p>{description.map((paragraph) => <p>{paragraph}</p>)}</div>
     <div class="flex gap-2 pt-4 text-xs font-bold flex-wrap">{work.dimensions && <span class="bg-gray-800 p-1 pl-2 pr-2 rounded-md text-gray-200">{work.dimensions}</span>}{work.audioUrl && <a href={work.audioUrl} target="_blank" rel="noreferrer" class="bg-gray-100 p-1 pl-2 pr-2 rounded-md text-gray-700 hover:bg-gray-200">Listen ↗</a>}{work.videoUrl && <a href={work.videoUrl} target="_blank" rel="noreferrer" class="bg-gray-100 p-1 pl-2 pr-2 rounded-md text-gray-700 hover:bg-gray-200">Watch ↗</a>}</div>
   </Section>
-  {gallery.slice(1).map((image: unknown, index: number) => <img src={imageUrl(image, 1600)} alt={`${work.title}の記録 ${index + 2}`} class="w-full rounded-lg grayscale" loading="lazy" />)}
-  <a href="/works" class="text-sm text-gray-500 hover:underline p-2">← Works</a>
+  {gallery.slice(1).map((image: unknown, index: number) => <img src={imageUrl(image, 1600)} alt={`${work.title} — ${profile.name}（${index + 2}）`} class="w-full rounded-lg grayscale" loading="lazy" />)}
+  <a href="/works/" class="text-sm text-gray-500 hover:underline p-2">← Works</a>
 </BaseLayout>

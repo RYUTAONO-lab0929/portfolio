@@ -6,12 +6,17 @@ import ActivityCard from '../components/ActivityCard.astro';
 import WorkCard from '../components/WorkCard.astro';
 import SelectedMusic from '../components/SelectedMusic.astro';
 import { getActivities, getProfile, getWorks } from '../lib/sanity';
+import { homeJsonLd } from '../lib/structuredData';
 const [profile, works, activities] = await Promise.all([getProfile(), getWorks(), getActivities()]);
 const featuredActivities = activities.filter((activity: any) => activity.featured);
 const displayActivities = (featuredActivities.length ? featuredActivities : activities).slice(0, 5);
 ---
-<BaseLayout title="Ryuta Ono" description={profile.statement}>
-  <ProfileHeader profile={profile} />
+<BaseLayout
+  jsonLd={homeJsonLd(profile, Astro.site!)}
+  title="Ryuta Ono / 小野竜太 | Sound Art & Ambient Music"
+  description="Ryuta Ono（小野竜太）は日本を拠点に、サウンドアートとアンビエント音楽、映像音楽を制作するアーティスト。間（Awai）主宰。オリジナル楽曲、作品、活動を紹介します。"
+>
+  <ProfileHeader profile={profile} pageHeading />
   <!-- <Section header="Statement" id="statement"><p class="text-gray-500">{profile.statement}</p></Section> -->
   <Section header="CV">
     <div class="flex flex-col gap-3 text-sm">
@@ -26,7 +31,7 @@ const displayActivities = (featuredActivities.length ? featuredActivities : acti
   <Section header="Selected Works" id="works">
     <ol>{works.slice(0, 3).map((work: any) => <WorkCard work={work} />)}</ol>
     <SelectedMusic />
-    <a href="/works" class="text-sm text-gray-500 hover:underline pl-2 pt-2">View all works →</a>
+    <a href="/works/" class="text-sm text-gray-500 hover:underline pl-2 pt-2">View all works →</a>
   </Section>
   <Section header="Selected Activities" id="activities">
     {displayActivities.length ? (
@@ -42,7 +47,7 @@ const displayActivities = (featuredActivities.length ? featuredActivities : acti
       <p class="text-gray-500">{profile.founderBio.practice}</p>
     </div>
     {profile.shortBio && <p class="text-gray-500">{profile.shortBio}</p>}
-    <a href="/about" class="text-sm text-gray-500 hover:underline pt-2">Full profile →</a>
+    <a href="/about/" class="text-sm text-gray-500 hover:underline pt-2">Full profile →</a>
   </Section>
   <section id="contact">
     <h2 class="text-xl font-semibold"><a href={profile.email ? `mailto:${profile.email}` : "/contact/"} class="hover:underline decoration-2">Contact</a></h2>

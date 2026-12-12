@@ -1,5 +1,6 @@
 export const fallbackProfile = {
   name: 'Ryuta Ono',
+  nameJa: '小野竜太',
   role: 'Artist / Media Creator',
   founderBio: {
     year: 2026,

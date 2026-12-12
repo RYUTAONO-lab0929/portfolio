@@ -1,8 +1,10 @@
 ---
-interface Props { header: string; id?: string; }
-const { header, id } = Astro.props;
+interface Props { header: string; id?: string; level?: 'h1' | 'h2'; }
+// level="h1" makes this section's heading the page's single H1 without changing how it looks.
+const { header, id, level = 'h2' } = Astro.props;
+const Heading = level;
 ---
 <section id={id}>
-  {id ? <a href={`#${id}`} class="hover:underline decoration-2"><h2 class="text-xl font-semibold">{header}</h2></a> : <h2 class="text-xl font-semibold">{header}</h2>}
+  {id ? <a href={`#${id}`} class="hover:underline decoration-2"><Heading class="text-xl font-semibold">{header}</Heading></a> : <Heading class="text-xl font-semibold">{header}</Heading>}
   <div class="flex flex-col pt-1"><slot /></div>
 </section>
