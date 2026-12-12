@@ -1,6 +1,6 @@
 export const fallbackProfile = {
   name: 'Ryuta Ono',
-  role: 'Artist / Media Creator',
+  role: 'Artist / Media Creator · Founder of Awai (間)',
   // statement:
   //   '音、空間、記憶のあいだに生まれる、まだ名前のない輪郭を探っています。フィールドレコーディングと光、彫刻的な配置を用いて、聴くことを身体的な経験へひらきます。',
   // shortBio:
