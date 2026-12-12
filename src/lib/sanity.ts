@@ -60,7 +60,8 @@ export async function getActivities() {
 export async function getProfile() {
   if (!client) return fallbackProfile;
   try {
-    return (await client.fetch(profileQuery)) || fallbackProfile;
+    const profile = await client.fetch(profileQuery);
+    return profile ? { ...profile, email: fallbackProfile.email } : fallbackProfile;
   } catch {
     return fallbackProfile;
   }
