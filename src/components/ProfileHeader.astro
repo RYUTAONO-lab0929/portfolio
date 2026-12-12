@@ -20,5 +20,5 @@ const portrait = '/branding/ryuta-ono-profile.webp';
     </span>
     {profile.location && <p class="flex items-center gap-1 text-gray-500 text-sm"><Icon name="mdi:map-marker-outline" aria-label="location" />{profile.location}</p>}
   </div>
-  <img src={portrait} alt={profile.name} width="255" height="340" class="w-24 sm:w-32 h-auto object-contain rounded-sm flex-shrink-0" />
+  <img src={portrait} alt={`${profile.name}${profile.nameJa ? `（${profile.nameJa}）` : ''}のポートレート`} width="255" height="340" class="w-24 sm:w-32 h-auto object-contain rounded-sm flex-shrink-0" />
 </section>

@@ -3,9 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProfileHeader from '../components/ProfileHeader.astro';
 import Section from '../components/Section.astro';
 import { getProfile } from '../lib/sanity';
+import { profilePageJsonLd } from '../lib/structuredData';
 const profile = await getProfile();
 ---
 <BaseLayout
+  jsonLd={profilePageJsonLd(profile, Astro.site!, '/about/')}
   title="About Ryuta Ono / 小野竜太 — Founder of 間 (Awai)"
   description="Ryuta Ono（小野竜太）のプロフィール。間（Awai）主宰、サウンド＆メディアアートの個人プラクティス。筑波大学大学院 情報学学位プログラム修了、グラーツ大学（オーストリア）交換留学。"
 >

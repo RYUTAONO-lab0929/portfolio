@@ -2,10 +2,19 @@
 import { SEO } from 'astro-seo';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 
-interface Props { title?: string; description?: string; noindex?: boolean; }
-const { title = 'Ryuta Ono', description = '音、空間、記憶を扱うアーティストのポートフォリオ', noindex = false } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; image?: string; imageAlt?: string; jsonLd?: Record<string, unknown>; }
+const {
+  title = 'Ryuta Ono',
+  description = '音、空間、記憶を扱うアーティストのポートフォリオ',
+  noindex = false,
+  image = '/branding/ryuta-ono-profile.webp',
+  imageAlt = 'Ryuta Ono（小野竜太）のポートレート',
+  jsonLd,
+} = Astro.props;
 // One absolute, self-referencing canonical per page, built from the production origin in astro.config.mjs.
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// OG image: an existing file on this site (or a real image of the work), always as an absolute URL.
+const ogImage = new URL(image, Astro.site).href;
 ---
 
 <!doctype html>
@@ -23,8 +32,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         <meta name="robots" content="noindex" />
       </>
     ) : (
-      <SEO title={title} description={description} canonical={canonical} openGraph={{ basic: { title, type: 'website', image: '', url: canonical } }} />
+      <SEO
+        title={title}
+        description={description}
+        canonical={canonical}
+        openGraph={{ basic: { title, type: 'website', image: ogImage, url: canonical }, optional: { description, siteName: 'Ryuta Ono / 小野竜太', locale: 'ja_JP' }, image: { alt: imageAlt } }}
+        twitter={{ card: 'summary', title, description, image: ogImage, imageAlt }}
+      />
     )}
+    {!noindex && jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <GoogleAnalytics />
   </head>
   <body class="flex justify-center p-2">
