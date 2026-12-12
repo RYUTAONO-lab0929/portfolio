@@ -1,13 +1,13 @@
 # SEO 作業メモ（ループ用の進捗記録）
 
-ブランチ: `seo/search-foundation`（main から作成、未push）
+ブランチ: `seo/search-foundation`（main から作成、PR で提出）
 公開URL: https://portfolio-f0v.pages.dev/
 
 ## タスク一覧
 - [x] 1. クロール／インデックス（2026-12-12）
 - [x] 2. ページごとの検索意図（title・description・H1）（2026-12-12）
 - [x] 3. alt・OG画像・ProfilePage/Person 構造化データ（2026-12-12）
-- [ ] 4. 最終ビルド検証・PR・Search Console 手順書
+- [x] 4. 最終ビルド検証・PR・Search Console 手順書（2026-12-12）
 
 ## 1. クロール／インデックス — 完了
 **原因**
@@ -60,3 +60,8 @@
 - JS 追加なし（JSON-LD はデータのみ）。GA4 タグはそのまま。
 - 検証: build 0 errors、dist で og:image・alt・JSON-LD をパースして確認。
 - 未確認: Google リッチリザルトテストは公開後に実施（手順は 4 で記載）。OG 画像が小さい（255×340）ので、大きいカードで見せたいなら本人が 1200×630 程度の実画像を用意すると良い。
+
+## 4. 最終検証・PR — 完了
+- `npm run build`（astro check 0 errors）→ `npm run check:seo`（新規 `scripts/check-seo.mjs`）が通過。canonical を localhost に壊すと失敗することも確認。
+- `wrangler pages dev dist` で各ルートのステータス、作品詳細・404・Works（SoundCloud 3曲の埋め込みとリンク）をブラウザで確認。
+- Search Console 手順は `docs/search-console.md`。Search Console 自体は未確認。
