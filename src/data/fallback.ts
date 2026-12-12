@@ -27,6 +27,7 @@ export const fallbackActivities = [
     venue: 'Embassy of the Federal Republic of Germany Tokyo',
     location: 'Tokyo, Japan',
     excerpt: '在日ドイツ大使館主催、ベルリンと東京を結ぶ文化交流プロジェクト「NACHTS TOKYO」',
+    url: 'https://hven.jp/nachts-tokyo',
     featured: true
   },
   // {

@@ -23,11 +23,11 @@ const typeLabel = activity.type ? typeLabels[activity.type] || activity.type : '
             <h3 class="font-semibold group-hover:underline decoration-2">{activity.title}</h3>
             <span class="text-gray-500 text-xs flex-shrink-0">{activity.year}</span>
           </div>
-          {/* {(typeLabel || activity.venue) && (
+          {(typeLabel || activity.venue) && (
             <p class="text-gray-500 text-sm">
               {[typeLabel, activity.venue].filter(Boolean).join(' · ')}
             </p>
-          )} */}
+          )}
           {activity.location && <p class="text-gray-500 text-xs pt-1">{activity.location}</p>}
           {activity.excerpt && <p class="text-gray-500 text-xs pt-2">{activity.excerpt}</p>}
         </div>
