@@ -69,10 +69,10 @@ export const fallbackWorks = [
     slug: 'universal-design-in-art-appreciation-through-ict',
     year: 2023,
     medium: 'Spatial Audio / Sound Design / Research Collaboration',
-    excerpt: '信州大学との研究プロジェクト。視覚障害者の美術鑑賞を支援するハンズフリー音声ガイドの試作と効果音設計を担当。',
+    excerpt: 'A collaborative research project with Shinshu University, focusing on the prototyping of hands-free audio guides and the design of sound effects to support art appreciation for people with visual impairments.',
     description: [
-      '作品に近づくとBluetoothを介して解説が自動再生される音声ガイドの研究。北斎の「神奈川沖浪裏」を含む風景画を対象に、空間音響を用いた鑑賞体験が実施された。',
-      '担当：ハンズフリー音声ガイドのプロトタイプ開発、効果音の設計。',
+      'The project explored audio guides that automatically play commentary via Bluetooth as visitors approach an artwork. Spatial audio was used to create an art appreciation experience featuring landscape paintings, including Hokusai’s The Great Wave off Kanagawa.',
+      'Role: Hands-free audio guide prototype development and sound effect design.',
     ],
     sourceUrl: 'https://www.shinshu-u.ac.jp/english/topics/2023/06/universal-design-in-.html',
     sourceLabel: 'Shinshu University — Research & Outreach',
