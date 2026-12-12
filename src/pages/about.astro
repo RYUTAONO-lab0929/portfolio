@@ -7,7 +7,11 @@ const profile = await getProfile();
 ---
 <BaseLayout title={`About | ${profile.name}`} description={profile.shortBio}>
   <ProfileHeader profile={profile} />
-  <Section header="About" id="about"><div class="flex flex-col gap-3 text-gray-500"><p>{profile.founderBio}</p>{profile.shortBio && <p>{profile.shortBio}</p>}{profile.statement && <p>{profile.statement}</p>}</div></Section>
+  <Section header="About" id="about"><div class="flex flex-col gap-3 text-gray-500"><div class="flex flex-col gap-1 text-sm">
+      <span class="text-gray-400 text-xs">{profile.founderBio.year}</span>
+      <p class="font-semibold text-gray-800">{profile.founderBio.title}</p>
+      <p class="text-gray-500">{profile.founderBio.practice}</p>
+    </div>{profile.shortBio && <p>{profile.shortBio}</p>}{profile.statement && <p>{profile.statement}</p>}</div></Section>
   <Section header="Practice"><div class="flex gap-2 text-xs font-bold flex-wrap"><span class="bg-gray-800 p-1 pl-2 pr-2 rounded-md text-gray-200">Sound</span><span class="bg-gray-800 p-1 pl-2 pr-2 rounded-md text-gray-200">Installation</span><span class="bg-gray-800 p-1 pl-2 pr-2 rounded-md text-gray-200">Moving Image</span></div></Section>
   <Section header="Based"><p class="text-gray-500">{profile.location}</p></Section>
   {profile.cv?.length > 0 && (

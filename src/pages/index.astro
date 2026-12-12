@@ -34,7 +34,11 @@ const displayActivities = (featuredActivities.length ? featuredActivities : acti
     )}
   </Section>
   <Section header="About" id="about">
-    <p class="text-gray-500">{profile.founderBio}</p>
+    <div class="flex flex-col gap-1 text-sm">
+      <span class="text-gray-400 text-xs">{profile.founderBio.year}</span>
+      <p class="font-semibold text-gray-800">{profile.founderBio.title}</p>
+      <p class="text-gray-500">{profile.founderBio.practice}</p>
+    </div>
     {profile.shortBio && <p class="text-gray-500">{profile.shortBio}</p>}
     <a href="/about" class="text-sm text-gray-500 hover:underline pt-2">Full profile →</a>
   </Section>

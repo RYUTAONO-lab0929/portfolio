@@ -1,7 +1,11 @@
 export const fallbackProfile = {
   name: 'Ryuta Ono',
   role: 'Artist / Media Creator',
-  founderBio: 'Founder of 間 (Awai), an independent artistic practice in sound and media art, established in 2026.',
+  founderBio: {
+    year: 2026,
+    title: 'Founder — 間 (Awai)',
+    practice: 'Independent Practice / Sound & Media Art',
+  },
   // statement:
   //   '音、空間、記憶のあいだに生まれる、まだ名前のない輪郭を探っています。フィールドレコーディングと光、彫刻的な配置を用いて、聴くことを身体的な経験へひらきます。',
   // shortBio:
