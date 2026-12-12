@@ -12,6 +12,11 @@ export const fallbackProfile = {
   cv: [
     {
       category: 'Education',
+      title: 'University of Graz (Karl-Franzens-Universität Graz) — Exchange Student',
+      location: 'Graz, Austria',
+    },
+    {
+      category: 'Education',
       title: '筑波大学大学院 情報学学位プログラム 修了',
       location: 'Ibaraki, Japan',
     },
