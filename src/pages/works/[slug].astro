@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProfileHeader from '../../components/ProfileHeader.astro';
 import Section from '../../components/Section.astro';
 import { getProfile, getWorks, imageUrl, portableTextToParagraphs } from '../../lib/sanity';
-interface Work { _id: string; title: string; slug: string; year?: number; medium?: string; dimensions?: string; excerpt?: string; description?: unknown[]; coverImage?: unknown; cover?: string; gallery?: unknown[]; videoUrl?: string; audioUrl?: string; }
+interface Work { _id: string; title: string; slug: string; year?: number; medium?: string; dimensions?: string; excerpt?: string; description?: unknown[]; coverImage?: unknown; cover?: string; gallery?: unknown[]; videoUrl?: string; audioUrl?: string; sourceUrl?: string; sourceLabel?: string; }
 export async function getStaticPaths() { const works = await getWorks(); return works.map((work: any) => ({ params: { slug: work.slug }, props: { work } })); }
 const { work } = Astro.props as { work: Work };
 const profile = await getProfile();
@@ -25,6 +25,7 @@ const ogImage = gallery[0] ? imageUrl(gallery[0], 1200) : youtubeId ? `https://i
     {gallery[0] && <img src={imageUrl(gallery[0], 1600)} alt={`${work.title} — ${profile.name}`} class="w-full max-h-[32rem] object-cover rounded-lg mt-4 grayscale" />}
     <div class="flex flex-col gap-3 text-gray-500 text-sm pt-4"><p>{work.excerpt}</p>{description.map((paragraph) => <p>{paragraph}</p>)}</div>
     <div class="flex gap-2 pt-4 text-xs font-bold flex-wrap">{work.dimensions && <span class="bg-gray-800 p-1 pl-2 pr-2 rounded-md text-gray-200">{work.dimensions}</span>}{work.audioUrl && <a href={work.audioUrl} target="_blank" rel="noreferrer" class="bg-gray-100 p-1 pl-2 pr-2 rounded-md text-gray-700 hover:bg-gray-200">Listen ↗</a>}{work.videoUrl && <a href={work.videoUrl} target="_blank" rel="noreferrer" class="bg-gray-100 p-1 pl-2 pr-2 rounded-md text-gray-700 hover:bg-gray-200">Watch ↗</a>}</div>
+    {work.sourceUrl && <p class="pt-3 text-sm"><a href={work.sourceUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-gray-500 hover:text-gray-800">{work.sourceLabel || 'Project documentation'} ↗</a></p>}
   </Section>
   {gallery.slice(1).map((image: unknown, index: number) => <img src={imageUrl(image, 1600)} alt={`${work.title} — ${profile.name}（${index + 2}）`} class="w-full rounded-lg grayscale" loading="lazy" />)}
   <a href="/works/" class="text-sm text-gray-500 hover:underline p-2">← Works</a>

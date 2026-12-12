@@ -63,6 +63,21 @@ export const fallbackWorks = [
     videoUrl: 'https://www.youtube.com/watch?v=GgB96w1xk2c&t=171s',
     featured: true
   },
+  {
+    _id: 'shinshu-universal-design-art-appreciation-2023',
+    title: 'Universal Design in Art Appreciation through ICT',
+    slug: 'universal-design-in-art-appreciation-through-ict',
+    year: 2023,
+    medium: 'Spatial Audio / Sound Design / Research Collaboration',
+    excerpt: '信州大学との研究プロジェクト。視覚障害者の美術鑑賞を支援するハンズフリー音声ガイドの試作と効果音設計を担当。',
+    description: [
+      '作品に近づくとBluetoothを介して解説が自動再生される音声ガイドの研究。北斎の「神奈川沖浪裏」を含む風景画を対象に、空間音響を用いた鑑賞体験が実施された。',
+      '担当：ハンズフリー音声ガイドのプロトタイプ開発、効果音の設計（当時パイオニア株式会社所属）。',
+    ],
+    sourceUrl: 'https://www.shinshu-u.ac.jp/english/topics/2023/06/universal-design-in-.html',
+    sourceLabel: 'Shinshu University — Research & Outreach',
+    featured: true,
+  },
   // {
   //   _id: 'fallback-1',
   //   title: 'Tidal Memory',
