@@ -1,12 +1,12 @@
 ---
 import { Icon } from 'astro-icon/components';
 import ProfileLink from './ProfileLink.astro';
-const { profile, useWordmark = true } = Astro.props;
+const { profile } = Astro.props;
 const portrait = '/branding/ryuta-ono-profile.webp';
 ---
 <section class="flex flex-row items-start gap-3 sm:gap-6">
   <div class="flex flex-col gap-3 flex-grow min-w-0">
-    <div>{useWordmark ? <h1 class="mb-2"><img src="/branding/ryuta-ono.svg" alt="Ryuta Ono" width="240" height="43" class="block h-auto w-full max-w-[240px]" /></h1> : <h1 class="text-2xl font-semibold">{profile.name}</h1>}<p class="text-sm text-gray-500">{profile.role}</p></div>
+    <div><h1 class="text-2xl font-semibold">{profile.name}</h1><p class="text-sm text-gray-500">{profile.role}</p></div>
     <span class="flex flex-row gap-1 flex-wrap">
       {profile.email && <ProfileLink href={`mailto:${profile.email}`} title={profile.email} external={false}><Icon name="mdi:email" aria-label="email" /></ProfileLink>}
       {profile.instagram && <ProfileLink href={profile.instagram} title="Instagram"><Icon name="mdi:instagram" aria-label="Instagram" /></ProfileLink>}
