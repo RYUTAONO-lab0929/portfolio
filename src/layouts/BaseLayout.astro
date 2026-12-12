@@ -1,5 +1,6 @@
 ---
 import { SEO } from 'astro-seo';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 
 interface Props { title?: string; description?: string; }
 const { title = 'Ryuta Ono', description = '音、空間、記憶を扱うアーティストのポートフォリオ' } = Astro.props;
@@ -14,6 +15,7 @@ const { title = 'Ryuta Ono', description = '音、空間、記憶を扱うアー
     <link rel="preload" href="/fonts/bricolage.ttf" as="font" type="font/ttf" crossorigin="anonymous" />
     <meta name="generator" content={Astro.generator} />
     <SEO title={title} description={description} openGraph={{ basic: { title, type: 'website', image: '' } }} />
+    <GoogleAnalytics />
   </head>
   <body class="flex justify-center p-2">
     <main class="flex flex-col gap-8 w-full max-w-3xl pt-12 pb-10"><slot /></main>
